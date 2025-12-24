@@ -1,0 +1,210 @@
+/* =========================
+   基本設定（手機優先）
+========================= */
+:root{
+  --milk-blue: #cfe3f1;        /* 奶藍 */
+  --milk-blue-deep: #8fbcd9;
+  --milk-white: #fbfaf6;      /* 乳白 */
+  --ink: #24323a;
+  --hint: #6b7c86;
+  --danger: #e06b6b;
+  --border-soft: #e3ecf2;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body{
+  margin:0;
+  padding:0;
+  background:var(--milk-blue);
+  color:var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+               "PingFang TC","Noto Sans TC","Microsoft JhengHei", sans-serif;
+}
+
+/* =========================
+   Header / Tabs
+========================= */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--milk-white);
+  padding:12px 10px 10px;
+  border-bottom:1px solid var(--border-soft);
+}
+
+.topbar h1{
+  margin:0 0 10px;
+  font-size:16px;
+  font-weight:700;
+  text-align:center;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:4px;
+}
+
+.tabs::-webkit-scrollbar{ display:none; }
+
+.tab{
+  flex:0 0 auto;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid var(--border-soft);
+  background:var(--milk-white);
+  color:var(--ink);
+  font-size:14px;
+  white-space:nowrap;
+}
+
+.tab.active{
+  background:var(--milk-blue-deep);
+  color:#fff;
+  border-color:var(--milk-blue-deep);
+}
+
+/* =========================
+   主內容區
+========================= */
+.wrap{
+  max-width:720px;
+  margin:auto;
+  padding:12px;
+}
+
+.tool{
+  display:none;
+  background:var(--milk-white);
+  border-radius:18px;
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:0 8px 24px rgba(0,0,0,.04);
+  animation:fadeUp .25s ease;
+}
+
+.tool.active{ display:block; }
+
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(6px); }
+  to{ opacity:1; transform:none; }
+}
+
+/* =========================
+   排版工具
+========================= */
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+@media(min-width:600px){
+  .grid{ grid-template-columns:1fr 1fr; }
+}
+
+.box{
+  background:var(--milk-blue);
+  border-radius:14px;
+  padding:14px;
+}
+
+.row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.big{
+  font-size:20px;
+  font-weight:800;
+}
+
+.hint{
+  font-size:13px;
+  color:var(--hint);
+  margin-top:6px;
+}
+
+/* =========================
+   按鈕（拇指友善）
+========================= */
+button{
+  min-height:44px;              /* 手機最重要 */
+  padding:10px 16px;
+  border-radius:14px;
+  border:none;
+  background:var(--milk-blue-deep);
+  color:#fff;
+  font-size:15px;
+  font-weight:600;
+}
+
+button:active{
+  transform:scale(.97);
+}
+
+button.ghost{
+  background:#e7eef3;
+  color:var(--ink);
+}
+
+button.danger{
+  background:var(--danger);
+}
+
+/* =========================
+   Input（手機好點）
+========================= */
+input{
+  width:100%;
+  min-height:44px;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid var(--border-soft);
+  font-size:15px;
+  background:#fff;
+}
+
+input:focus{
+  outline:none;
+  border-color:var(--milk-blue-deep);
+}
+
+/* =========================
+   Mission Card
+========================= */
+.mission-card{
+  background:var(--milk-blue);
+  border-radius:16px;
+  padding:16px;
+}
+
+.mission-card h3{
+  margin:0 0 6px;
+}
+
+/* =========================
+   複製 / 次要按鈕群
+========================= */
+.row button{
+  flex:1 1 120px;
+}
+
+/* =========================
+   地獄按鈕小提醒（不誇張）
+========================= */
+button.danger{
+  box-shadow:0 0 0 0 rgba(224,107,107,.5);
+}
+
+button.danger:active{
+  box-shadow:0 0 0 6px rgba(224,107,107,.25);
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>我正在努力的網頁設計</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>如果1+1>2</h1>
+
+  <nav class="tabs">
+    <button class="tab active" data-target="countdown">一起等到海枯石爛</button>
+    <button class="tab" data-target="together">我們撐了多久</button>
+    <button class="tab" data-target="mission">今日任務</button>
+    <button class="tab" data-target="event">下一個我們的好日子</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- =========================
+       1️⃣ 一起等到海枯石爛
+  ========================= -->
+  <section id="countdown" class="tool active">
+    <h2>🎄 / 🎆 一起等到海枯石爛</h2>
+
+    <p id="loveLine"></p>
+
+    <div class="grid">
+      <div class="box">
+        <h3>聖誕節 08:00</h3>
+        <p id="xmasTimer"></p>
+        <p id="xmasLine" class="hint"></p>
+      </div>
+
+      <div class="box">
+        <h3>跨年 00:00</h3>
+        <p id="newYearTimer"></p>
+        <p id="nyLine" class="hint"></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <button id="shuffleLineBtn">換一句</button>
+      <button id="copyLineBtn">複製文案</button>
+    </div>
+  </section>
+
+  <!-- =========================
+       2️⃣ 我們撐了多久
+  ========================= -->
+  <section id="together" class="tool">
+    <h2> 我們撐了多久</h2>
+
+    <div class="row">
+      <input type="date" id="startDate">
+      <input type="time" id="startTime">
+      <button id="setTodayBtn">設為現在</button>
+    </div>
+
+    <p id="togetherResult" class="big"></p>
+    <p id="togetherLine" class="hint"></p>
+
+    <div class="row">
+      <button id="copyTogetherBtn">複製結果</button>
+    </div>
+  </section>
+
+  <!-- =========================
+       3️⃣ 今日任務（重點）
+  ========================= -->
+  <section id="mission" class="tool">
+    <h2>🧩 今日任務（遠距離）</h2>
+
+    <div class="mission-card">
+      <h3 id="missionTitle">點下面開始抽</h3>
+      <p id="missionDesc"></p>
+    </div>
+
+    <div class="row">
+      <button id="drawMissionBtn">混合</button>
+      <button id="drawSweetBtn">甜</button>
+      <button id="drawDailyBtn">日常</button>
+      <button id="drawHellBtn" class="danger">😈 地獄</button>
+    </div>
+
+    <p id="missionPoolHint" class="hint"></p>
+
+    <div class="row">
+      <button id="copyMissionBtn">複製任務</button>
+    </div>
+  </section>
+
+  <!-- =========================
+       4️⃣ 下一個我們的好日子
+  ========================= -->
+  <section id="event" class="tool">
+    <h2>📌 下一個我們的好日子</h2>
+
+    <input id="eventName" placeholder="事件名稱（例如：下次見面）">
+
+    <div class="row">
+      <input type="date" id="eventDate">
+      <input type="time" id="eventTime">
+      <button id="startEventBtn">開始倒數</button>
+      <button id="clearEventBtn">清除</button>
+    </div>
+
+    <p id="eventResult" class="big"></p>
+    <p id="eventLine" class="hint"></p>
+
+    <div class="row">
+      <button id="copyEventBtn">複製倒數</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
